@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/lib/i18n";
 import { localizePath } from "@/lib/i18n/config";
+import { fieldValue } from "@/lib/legal/fields";
 import { assetPath } from "@/lib/assetPath";
 
 export default function Footer({ locale = "ar" }) {
@@ -11,6 +12,9 @@ export default function Footer({ locale = "ar" }) {
   locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : locale;
   const t = getDictionary(locale).footer;
   const href = (p) => localizePath(locale, p);
+  // CR and phone come from lib/legal/fields.js (same source as the legal pages)
+  const cr = fieldValue("cr", locale);
+  const mobile = fieldValue("mobile", locale);
 
   return (
     <footer className="bg-[#071a2e] px-6 pt-20 text-[#94a3b8]">
@@ -30,14 +34,22 @@ export default function Footer({ locale = "ar" }) {
           <p className="mb-4 text-[14px] font-bold text-white">{t.contactTitle}</p>
           <ul className="space-y-3 text-[12px]">
             <li>
-              {t.crLabel} <span className="text-[#e8ca65]">{t.crNumber}</span>
+              {t.crLabel}{" "}
+              {cr ? <span className="text-white" dir="ltr">{cr}</span> : <span className="text-[#e8ca65]">{t.toBeAdded}</span>}
             </li>
             <li>
               {t.emailLabel}{" "}
               <a className="text-white hover:text-[#e8ca65]" href="mailto:info@blackpearls.sa">info@blackpearls.sa</a>
             </li>
             <li>
-              {t.phoneLabel} <span className="text-[#e8ca65]">{t.toBeAdded}</span>
+              {t.phoneLabel}{" "}
+              {mobile ? (
+                <a className="text-white hover:text-[#e8ca65]" href={`tel:${mobile.replace(/[\s-]/g, "")}`} dir="ltr">
+                  {mobile}
+                </a>
+              ) : (
+                <span className="text-[#e8ca65]">{t.toBeAdded}</span>
+              )}
             </li>
           </ul>
         </div>
@@ -45,13 +57,17 @@ export default function Footer({ locale = "ar" }) {
 
       <div className="mx-auto mt-16 flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6 text-[12px]">
         <p>{t.copyright}</p>
-        <div className="flex gap-6">
-          {t.legal.map((label) => (
-            <Link key={label} href="#" className="hover:text-[#e8ca65]">
-              {label}
-            </Link>
-          ))}
-        </div>
+        <nav aria-label={t.legalAria}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {t.legal.map((l) => (
+              <li key={l.href}>
+                <Link href={href(l.href)} className="hover:text-[#e8ca65]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

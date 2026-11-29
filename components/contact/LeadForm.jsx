@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { validateLead } from "@/lib/leadValidation";
 import { ArrowIcon, ShieldCheckIcon } from "@/components/contact/icons";
 import { useI18n } from "@/components/I18nProvider";
+import { localizePath } from "@/lib/i18n/config";
 
 // Shared form used by the Contact page and the agencies interest dialog (Figma "Premium Form").
 // Validates in the browser with the same rules as the server, posts to /api/contact,
@@ -122,9 +123,20 @@ export default function LeadForm({ kind, fields, onSuccess }) {
       })}
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
-        <p className="flex items-center gap-2 text-[12px] leading-4 text-[#a0a0a0] md:min-w-0 md:flex-1">
-          <ShieldCheckIcon className="size-4 shrink-0 text-[#bb9a5a]" />
-          {t.privacy}
+        <p className="flex items-start gap-2 text-[12px] leading-5 text-[#a0a0a0] md:min-w-0 md:flex-1">
+          <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-[#bb9a5a]" />
+          <span>
+            {t.privacy}.{" "}
+            {/* new tab, so whatever was typed in the form is kept */}
+            <a
+              href={localizePath(locale, "/privacy")}
+              target="_blank"
+              rel="noopener"
+              className="text-[#bb9a5a] underline decoration-[#bb9a5a]/40 underline-offset-4 transition-colors hover:text-[#e8ca65]"
+            >
+              {t.privacyLink}
+            </a>
+          </span>
         </p>
         <button
           type="submit"
