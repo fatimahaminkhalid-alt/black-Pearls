@@ -2,7 +2,7 @@ import Link from "next/link";
 import { localizePath } from "@/lib/i18n/config";
 import { getLegal, LEGAL_PAGES } from "@/lib/legal/content";
 import LegalHero from "@/components/legal/LegalHero";
-import LegalText, { Field } from "@/components/legal/LegalText";
+import LegalText from "@/components/legal/LegalText";
 
 // Shared layout of the four legal pages: hero, switcher between the pages,
 // a sticky table of contents (desktop) and the numbered sections.
@@ -13,9 +13,7 @@ export default function LegalPage({ slug, locale = "ar" }) {
 
   return (
     <>
-      <LegalHero kicker={ui.kicker} title={page.title} lead={page.lead}>
-        {ui.effective} <Field name="effectiveDate" locale={locale} />
-      </LegalHero>
+      <LegalHero title={page.title} lead={page.lead} />
 
       <section className="bg-[#f7f5f0] px-6 pb-24 md:pb-32">
         {/* switch between the four legal pages */}
