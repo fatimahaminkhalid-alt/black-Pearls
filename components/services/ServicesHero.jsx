@@ -33,16 +33,9 @@ export default function ServicesHero() {
         className="absolute left-1/2 top-[100px] -z-10 h-[350px] w-[700px] max-w-full -translate-x-1/2 rounded-full bg-gradient-to-r from-[#c59b27]/30 to-[#f59e0b]/20 opacity-[0.02] blur-[70px]"
       />
 
-      <p
-        data-enter="kicker"
-        className="inline-flex items-center gap-1.5 rounded-xl bg-[#e3e2e0]/20 px-5 py-1.5 text-[12px] leading-4 tracking-[0.3px] text-[#ffdf98] backdrop-blur-[6px]"
-      >
-        {t.badge}
-      </p>
-
       <h1
         data-enter="line1"
-        className="mt-[45px] font-[family-name:var(--font-alexandria)] text-[40px] font-semibold leading-[56px] tracking-[-0.03em] text-white md:text-[48px]"
+        className="font-[family-name:var(--font-alexandria)] text-[40px] font-semibold leading-[56px] tracking-[-0.03em] text-white md:text-[48px]"
       >
         {t.title}
       </h1>

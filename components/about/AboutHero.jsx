@@ -6,7 +6,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { assetPath } from "@/lib/assetPath";
 
 // About hero (Figma: "hero من نحن", 1440×828). Uses the same entrance timeline as the
-// home hero: header drops in, badge un-blurs, title and subtitle spring up, then the rest rises.
+// home hero: title and subtitle spring up, then the rest rises.
 export default function AboutHero() {
   const t = useI18n().t.about.hero;
   const heroRef = useRef(null);
@@ -31,13 +31,6 @@ export default function AboutHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,25,47,0.75)_16%,rgba(7,21,39,0.7)_50%,#071527_100%)]"
       />
-
-      <p
-        data-enter="kicker"
-        className="inline-flex items-center gap-2.5 rounded-full border border-[#bb9a5a]/35 bg-[#112240]/85 px-[17px] py-[7px] text-[12px] font-bold leading-4 tracking-[0.3px] text-[#bb9a5a] backdrop-blur-[6px]"
-      >
-        {t.badge}
-      </p>
 
       <h1
         data-enter="line1"

@@ -29,16 +29,9 @@ export default function EcosystemHero() {
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0d1c32]/80" />
 
-      <p
-        data-enter="kicker"
-        className="inline-flex items-center gap-3.5 rounded-xl bg-[#e3e2e0]/10 px-5 py-1.5 text-[10px] font-bold leading-4 tracking-[1.2px] text-[#ffdf98] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[6px]"
-      >
-        {t.badge}
-      </p>
-
       <h1
         data-enter="line1"
-        className="mt-[51px] font-[family-name:var(--font-alexandria)] text-[40px] font-semibold leading-[68px] tracking-[-0.025em] text-[#f2f1ee] md:text-[48px]"
+        className="font-[family-name:var(--font-alexandria)] text-[40px] font-semibold leading-[68px] tracking-[-0.025em] text-[#f2f1ee] md:text-[48px]"
       >
         {t.title}
       </h1>
