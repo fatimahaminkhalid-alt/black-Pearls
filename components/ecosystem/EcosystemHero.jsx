@@ -27,7 +27,7 @@ export default function EcosystemHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0d1c32]/80" />
+      <div aria-hidden="true" className="bp-hero-shade absolute inset-0 -z-10" />
 
       <h1
         data-enter="line1"

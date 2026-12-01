@@ -27,7 +27,7 @@ export default function ServicesHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0d1c32]/80" />
+      <div aria-hidden="true" className="bp-hero-shade absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="absolute left-1/2 top-[100px] -z-10 h-[350px] w-[700px] max-w-full -translate-x-1/2 rounded-full bg-gradient-to-r from-[#c59b27]/30 to-[#f59e0b]/20 opacity-[0.02] blur-[70px]"

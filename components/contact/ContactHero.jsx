@@ -28,7 +28,7 @@ export default function ContactHero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,0,0,0.85)_0%,rgba(7,19,34,0.85)_50%,rgba(10,25,47,0.85)_100%)]"
+        className="bp-hero-shade absolute inset-0 -z-10"
       />
 
       <div data-enter="line1" className="flex items-center gap-3">

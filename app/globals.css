@@ -1107,3 +1107,16 @@ html.lenis {
 [data-hero] .bp-fill {
   color: #e8ca65;
 }
+
+/* ---------- Page hero shade (About, Services, Ecosystem, Contact, legal pages) ----------
+   One overlay for every inner-page hero: darker at the top so the header reads clearly,
+   lighter through the middle so the Riyadh skyline shows, deep navy at the bottom. */
+.bp-hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 19, 34, 0.86) 0%,
+    rgba(10, 25, 47, 0.76) 40%,
+    rgba(10, 25, 47, 0.8) 70%,
+    rgba(10, 25, 47, 0.94) 100%
+  );
+}

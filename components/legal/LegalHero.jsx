@@ -24,7 +24,7 @@ export default function LegalHero({ title, lead }) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,19,34,0.9)_0%,rgba(10,25,47,0.88)_60%,rgba(10,25,47,0.97)_100%)]"
+        className="bp-hero-shade absolute inset-0 -z-10"
       />
 
       <h1
