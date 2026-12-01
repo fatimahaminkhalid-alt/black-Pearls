@@ -22,18 +22,18 @@ export function AboutIntro({ locale = "ar" }) {
   return (
     <section id="about-intro" data-reveal className="scroll-mt-20 bg-white px-6 pb-24 pt-10 md:px-16 md:pb-[178px] md:pt-[37px]">
       <div className="mx-auto max-w-[1280px]">
-        <p className="flex items-center gap-3 text-[12px] font-bold leading-4 tracking-[0.6px] text-[#bb9a5a] md:pe-8">
+        {/* <p className="flex items-center gap-3 text-[12px] font-bold leading-4 tracking-[0.6px] text-[#bb9a5a] md:pe-8">
           <span aria-hidden="true" className="h-0.5 w-8 bg-[#bb9a5a]" />
           {t.meta}
-        </p>
+        </p> */}
 
-        <div className="mt-12 grid gap-14 md:mt-[57px] lg:grid-cols-[488px_1fr] lg:gap-16">
+        <div className="mt-0 grid gap-14 md:mt-0 lg:grid-cols-[488px_1fr] lg:gap-16">
           {/* Title, HQ badge and stats (40%) */}
           <div className="md:pe-2">
             <div className="flex flex-col items-start gap-4">
-              <span className="rounded border border-[#bb9a5a]/30 bg-[#bb9a5a]/10 px-[15px] py-[5px] text-[12px] font-semibold leading-4 text-[#0a192f]">
+              {/* <span className="rounded border border-[#bb9a5a]/30 bg-[#bb9a5a]/10 px-[15px] py-[5px] text-[12px] font-semibold leading-4 text-[#0a192f]">
                 {t.badge}
-              </span>
+              </span> */}
               <h2 className="font-[family-name:var(--font-alexandria)] text-[44px] font-semibold leading-[60px] tracking-[-0.03em] text-[#0a192f] md:text-[50px]">
                 {t.title}
               </h2>
@@ -63,12 +63,12 @@ export function AboutIntro({ locale = "ar" }) {
           {/* Quote and the three pillars (60%) */}
           <div className="lg:max-w-[720px] lg:justify-self-end lg:pt-8">
             <figure className="relative min-h-[210px] rounded-sm border border-[#bb9a5a]/25 bg-white/80 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[2px] md:p-[41px]">
-              <span
+              {/* <span
                 aria-hidden="true"
                 className="pointer-events-none absolute end-6 top-2 select-none font-serif text-[140px] font-bold leading-none text-[#bb9a5a]/20"
               >
                 “
-              </span>
+              </span> */}
               <blockquote className="relative max-w-[480px] text-[20px] leading-8 text-[#0a192f] md:text-[24px]">
                 <Breaks text={t.quote} className="hidden md:block" />
               </blockquote>

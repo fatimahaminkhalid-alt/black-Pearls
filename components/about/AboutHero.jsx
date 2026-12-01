@@ -46,16 +46,16 @@ export default function AboutHero() {
         {t.subtitle}
       </p>
 
-      <div data-enter="sub" className="flex flex-col items-center">
+    {/*<div data-enter="sub" className="flex flex-col items-center">
         <div aria-hidden="true" className="mt-7 flex w-[192px] items-center gap-[14px]">
           <span className="h-px flex-1 bg-gradient-to-l from-[#bb9a5a]/0 via-[#bb9a5a] to-[#bb9a5a]" />
           <span className="size-2 rotate-45 border border-[#bb9a5a] bg-[#0a192f]" />
           <span className="h-px flex-1 bg-gradient-to-r from-[#bb9a5a]/0 via-[#bb9a5a] to-[#bb9a5a]" />
         </div>
-        {/*<p className="mt-6 max-w-[620px] text-[15px] font-light leading-6 text-[#faf9f6]/70 md:text-[16px]">
+        <p className="mt-6 max-w-[620px] text-[15px] font-light leading-6 text-[#faf9f6]/70 md:text-[16px]">
           {t.tagline}
-        </p>*/}
-      </div>
+        </p>
+      </div>*/}
       
       <a
         href="#about-intro"
