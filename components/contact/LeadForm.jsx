@@ -126,7 +126,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
         <p className="flex items-start gap-2 text-[12px] leading-5 text-[#a0a0a0] md:min-w-0 md:flex-1">
           <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-[#bb9a5a]" />
           <span>
-            {t.privacy}.{" "}
+            {kind === "agence" && <>{t.privacy}.{" "}</>}
             {/* new tab, so whatever was typed in the form is kept */}
             <a
               href={localizePath(locale, "/privacy")}

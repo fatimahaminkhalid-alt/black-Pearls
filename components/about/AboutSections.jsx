@@ -108,9 +108,9 @@ export function VisionMission({ locale = "ar" }) {
     <section data-reveal className="bg-[#f4f3f1] px-6 py-24 md:px-16 md:py-32">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-14 md:gap-20">
         <header className="flex max-w-[768px] flex-col items-center gap-4 text-center">
-          <span className="rounded-full border border-[#bb9a5a]/30 bg-[#0a192f]/5 px-[15px] py-[5px] text-[12px] leading-4 text-[#0a192f]">
+          {/* <span className="rounded-full border border-[#bb9a5a]/30 bg-[#0a192f]/5 px-[15px] py-[5px] text-[12px] leading-4 text-[#0a192f]">
             {t.badge}
-          </span>
+          </span> */}
           <h2 className="font-[family-name:var(--font-alexandria)] text-[36px] font-medium leading-[48px] tracking-[-0.03em] text-[#0a192f] md:text-[45px]">
             {t.title}
           </h2>
@@ -191,9 +191,9 @@ export function Philosophy({ locale = "ar" }) {
         <h2 className="max-w-[768px] font-[family-name:var(--font-alexandria)] text-[34px] font-black leading-[1.2] tracking-[-0.025em] text-[#bb9a5a] drop-shadow-[0_4px_12px_rgba(187,154,90,0.3)] md:text-[48px] md:leading-[48px]">
           {t.gold}
         </h2>
-        <p className="max-w-[600px] pt-8 text-[16px] font-light leading-6 text-[#faf9f6]/60">
+        {/* <p className="max-w-[600px] pt-8 text-[16px] font-light leading-6 text-[#faf9f6]/60">
           {t.body}
-        </p>
+        </p> */}
       </div>
     </section>
   );

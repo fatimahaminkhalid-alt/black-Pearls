@@ -55,7 +55,7 @@ export default function Convergence() {
           {t.body}
         </p>
 
-        <ul className="mt-10 flex flex-wrap justify-center gap-3 md:mt-14">
+        {/* <ul className="mt-10 flex flex-wrap justify-center gap-3 md:mt-14">
           {t.pills.map((p, i) => (
             <li
               key={p}
@@ -65,7 +65,7 @@ export default function Convergence() {
               {p}
             </li>
           ))}
-        </ul>
+        </ul> */}
       </div>
     </section>
   );
