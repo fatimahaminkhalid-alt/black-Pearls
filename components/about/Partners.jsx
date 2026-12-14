@@ -22,7 +22,7 @@ export default function Partners({ locale = "ar" }) {
         >
           {t.title}
         </h2>
-        <p className="mt-3 text-[14px] leading-[1.8] text-[#5b6576] md:text-[16px]">{t.sub}</p>
+        {/* <p className="mt-3 text-[14px] leading-[1.8] text-[#5b6576] md:text-[16px]">{t.sub}</p> */}
       </div>
 
       <div className="mt-9 flex flex-col gap-2.5 md:mt-14 md:gap-4">
