@@ -51,9 +51,7 @@ export default function Hero() {
         preload="auto"
         aria-hidden="true"
       >
-        {/* Larger screens get the sharper copy; phones keep the lighter video. */}
-        <source src={assetPath("/hero-hd.mp4")} type="video/mp4" media="(min-width: 821px)" />
-        <source src={assetPath("/hero.mp4")} type="video/mp4" />
+        <source src={assetPath("/upscaled-video%20hero.mp4")} type="video/mp4" />
       </video>
       <div className="bp-hero__shade" aria-hidden="true" />
 
