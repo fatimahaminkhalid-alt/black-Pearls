@@ -3,8 +3,8 @@ import { assetPath } from "@/lib/assetPath";
 import { PARTNER_ROWS } from "@/lib/partners";
 
 // "شركاء النجاح": two rows of partner logos drifting in opposite directions (CSS only, see
-// .bp-marquee in globals.css). Each row is drawn twice so the loop is seamless; the second
-// copy is hidden from screen readers. Hovering pauses the row; reduced motion shows a still grid.
+// .bp-marquee in globals.css), with the same motion as the approved design in both languages.
+// Each row is drawn twice so the loop is seamless; hovering pauses the row.
 export default function Partners({ locale = "ar" }) {
   const t = getDictionary(locale).about.partners;
 
@@ -28,36 +28,27 @@ export default function Partners({ locale = "ar" }) {
       <div className="mt-9 flex flex-col gap-2.5 md:mt-14 md:gap-4">
         {PARTNER_ROWS.map((row, r) => (
           <div key={r} className="bp-marquee">
-            <div className={`bp-marquee__track ${r % 2 ? "bp-marquee__track--rev" : ""}`}>
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="bp-marquee__set" aria-hidden={copy === 1 ? "true" : undefined}>
-                  {row.map((p) => (
-                    <li key={p.en} className="bp-partner" title={p[locale]}>
-                      {p.logo === "qutrub" ? (
-                        <span className="bp-partner__lockup">
-                          <img
-                            src={assetPath(`/partners/${p.logo}.png`)}
-                            alt=""
-                            decoding="async"
-                            className="bp-partner__logo"
-                          />
-                          <span className="bp-partner__name">{p[locale]}</span>
-                        </span>
-                      ) : p.logo ? (
-                        <img
-                          src={assetPath(`/partners/${p.logo}.png`)}
-                          alt={copy === 0 ? p[locale] : ""}
-                          decoding="async"
-                          className="bp-partner__logo"
-                        />
-                      ) : (
+            {/* the row twice in one track, exactly like the design: the track slides by half its width and loops */}
+            <ul className={`bp-marquee__track ${r % 2 ? "bp-marquee__track--rev" : ""}`}>
+              {[...row, ...row].map((p, i) => {
+                const copy = i >= row.length; // second pass: hidden from screen readers
+                return (
+                  <li key={i} className="bp-partner" title={p[locale]} aria-hidden={copy ? "true" : undefined}>
+                    {p.logo && p.withName ? (
+                      // a mark with no lettering: show the name beside it
+                      <span className="bp-partner__lockup">
+                        <img src={assetPath(`/partners/${p.logo}.png`)} alt="" decoding="async" className="bp-partner__logo bp-partner__logo--mark" />
                         <span className="bp-partner__name">{p[locale]}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
+                      </span>
+                    ) : p.logo ? (
+                      <img src={assetPath(`/partners/${p.logo}.png`)} alt={copy ? "" : p[locale]} decoding="async" className="bp-partner__logo" />
+                    ) : (
+                      <span className="bp-partner__name">{p[locale]}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         ))}
       </div>
