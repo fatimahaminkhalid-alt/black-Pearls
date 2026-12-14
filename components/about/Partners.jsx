@@ -1,4 +1,5 @@
 import { getDictionary } from "@/lib/i18n";
+import { assetPath } from "@/lib/assetPath";
 import { PARTNER_ROWS } from "@/lib/partners";
 
 // "شركاء النجاح": two rows of partner logos drifting in opposite directions (CSS only, see
@@ -32,9 +33,19 @@ export default function Partners({ locale = "ar" }) {
                 <ul key={copy} className="bp-marquee__set" aria-hidden={copy === 1 ? "true" : undefined}>
                   {row.map((p) => (
                     <li key={p.en} className="bp-partner" title={p[locale]}>
-                      {p.logo ? (
+                      {p.logo === "qutrub" ? (
+                        <span className="bp-partner__lockup">
+                          <img
+                            src={assetPath(`/partners/${p.logo}.png`)}
+                            alt=""
+                            decoding="async"
+                            className="bp-partner__logo"
+                          />
+                          <span className="bp-partner__name">{p[locale]}</span>
+                        </span>
+                      ) : p.logo ? (
                         <img
-                          src={`/partners/${p.logo}.png`}
+                          src={assetPath(`/partners/${p.logo}.png`)}
                           alt={copy === 0 ? p[locale] : ""}
                           decoding="async"
                           className="bp-partner__logo"
