@@ -40,11 +40,19 @@ export function Field({ name, locale }) {
       </a>
     );
   }
-  if (/^\+?[\d\s-]{7,}$/.test(value)) {
+  // Only the approved mobile number is a call link; the CR and other numbers stay plain text.
+  if (name === "mobile") {
     return (
       <a href={`tel:${value.replace(/[\s-]/g, "")}`} dir="ltr" className="bp-legal-link">
         {value}
       </a>
+    );
+  }
+  if (name === "cr") {
+    return (
+      <span dir="ltr" className="whitespace-nowrap">
+        {value}
+      </span>
     );
   }
   return value;

@@ -33,24 +33,23 @@ export default function Footer({ locale = "ar" }) {
         <div>
           <p className="mb-4 text-[14px] font-bold text-white">{t.contactTitle}</p>
           <ul className="space-y-3 text-[12px]">
-            <li>
-              {t.crLabel}{" "}
-              {cr ? <span className="text-white" dir="ltr">{cr}</span> : <span className="text-[#e8ca65]">{t.toBeAdded}</span>}
-            </li>
+            {cr && (
+              <li>
+                {t.crLabel} <span className="text-white" dir="ltr">{cr}</span>
+              </li>
+            )}
             <li>
               {t.emailLabel}{" "}
               <a className="text-white hover:text-[#e8ca65]" href="mailto:info@blackpearls.sa">info@blackpearls.sa</a>
             </li>
-            <li>
-              {t.phoneLabel}{" "}
-              {mobile ? (
+            {mobile && (
+              <li>
+                {t.phoneLabel}{" "}
                 <a className="text-white hover:text-[#e8ca65]" href={`tel:${mobile.replace(/[\s-]/g, "")}`} dir="ltr">
                   {mobile}
                 </a>
-              ) : (
-                <span className="text-[#e8ca65]">{t.toBeAdded}</span>
-              )}
-            </li>
+              </li>
+            )}
           </ul>
         </div>
       </div>
