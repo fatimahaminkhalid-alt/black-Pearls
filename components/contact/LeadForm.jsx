@@ -7,7 +7,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { localizePath } from "@/lib/i18n/config";
 
 // Shared form used by the Contact page and the agencies interest dialog (Figma "Premium Form").
-// Validates in the browser with the same rules as the server, posts to /api/contact,
+// Validates in the browser with the same rules as the server, posts to /contact.php,
 // and calls onSuccess() so the parent can show the thank-you toast.
 
 // Field structure only; labels and placeholders come from lib/i18n/{ar,en}.js (form.contact / form.agence).
@@ -53,12 +53,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
 
     setStatus("sending");
     try {
-      const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-      if (!contactEndpoint) {
-        setStatus("idle");
-        return;
-      }
-      const res = await fetch(contactEndpoint, {
+      const res = await fetch("/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, kind, locale }),
