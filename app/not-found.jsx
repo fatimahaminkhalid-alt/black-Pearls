@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import { assetPath } from "@/lib/assetPath";
 
 export const metadata = { title: "الصفحة غير موجودة | اللؤلؤ الأسود", robots: { index: false } };
 
@@ -17,7 +18,7 @@ export default function NotFound() {
           <Link href="/" className="rounded-md bg-[#e8ca65] px-8 py-3 text-[15px] font-bold text-[#071a2e] transition-opacity hover:opacity-90">
             العودة للرئيسية
           </Link>
-          <a href="/en/" lang="en" className="rounded-md border border-white/20 px-8 py-3 text-[15px] font-semibold text-[#f6f3ee] transition-colors hover:border-[#e8ca65]">
+          <a href={assetPath("/en/")} lang="en" className="rounded-md border border-white/20 px-8 py-3 text-[15px] font-semibold text-[#f6f3ee] transition-colors hover:border-[#e8ca65]">
             English home
           </a>
         </div>

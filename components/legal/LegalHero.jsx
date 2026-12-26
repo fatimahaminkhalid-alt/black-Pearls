@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { playHeroEntrance } from "@/lib/heroEntrance";
+import { assetPath } from "@/lib/assetPath";
 
 // Compact hero for the legal pages, with the same entrance timeline as the other heroes.
 export default function LegalHero({ title, lead }) {
@@ -17,7 +18,7 @@ export default function LegalHero({ title, lead }) {
       {/* data-hero-video gets the slow scroll zoom from Motion.jsx */}
       <img
         data-hero-video
-        src="/about-hero.jpg"
+        src={assetPath("/about-hero.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_30%]"
