@@ -74,7 +74,7 @@ export default function MobileMenu({ locale: localeProp = "ar" }) {
         </nav>
 
         <div className="bp-menu__actions" style={{ "--i": nav.links.length }}>
-          <Link href={localizePath(locale, "/contact")} className="bp-pill bp-pill--light bp-menu__cta" onClick={close}>
+          <Link href={`${localizePath(locale, "/contact")}?type=partnership#contact-form`} className="bp-pill bp-pill--light bp-menu__cta" onClick={close}>
             {nav.cta}
           </Link>
           <LanguageSwitch locale={locale} />

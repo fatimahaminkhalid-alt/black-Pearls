@@ -30,7 +30,7 @@ export default function Header({ locale = "ar" }) {
       {/* language switch, partner button and (on phones) the menu button: one row, opposite the logo */}
       <div className="bp-header-actions">
         <LanguageSwitch />
-        <Link href={href("/contact")} className="bp-pill bp-pill--light bp-header-cta" data-enter="cta">
+        <Link href={`${href("/contact")}?type=partnership#contact-form`} className="bp-pill bp-pill--light bp-header-cta" data-enter="cta">
           {t.cta}
         </Link>
         <MobileMenu />

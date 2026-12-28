@@ -13,9 +13,10 @@ import { withBase } from "@/lib/basePath";
 
 // Field structure only; labels and placeholders come from lib/i18n/{ar,en}.js (form.contact / form.agence).
 export const contactFields = [
+  { name: "type", required: true, options: true }, // partnership / service / inquiry
   { name: "name", required: true, autoComplete: "name" },
   { name: "email", type: "email", required: true, ltr: true, autoComplete: "email" },
-  { name: "phone", type: "tel", required: true, ltr: true, autoComplete: "tel" },
+  { name: "phone", type: "tel", optional: true, ltr: true, autoComplete: "tel" }, // email is enough to reply
   { name: "organization", autoComplete: "organization" },
   { name: "message", required: true, textarea: true },
 ];
@@ -34,7 +35,9 @@ const inputBase =
 const inputOk = "border-[#a0a0a0]/25 focus:border-[#bb9a5a]/70 focus:shadow-[0_0_0_3px_rgba(187,154,90,0.15)]";
 const inputError = "border-[#f87171]/70 focus:border-[#f87171] focus:shadow-[0_0_0_3px_rgba(248,113,113,0.18)]";
 
-export default function LeadForm({ kind, fields, onSuccess }) {
+// initial: starting values, e.g. { type: "service", service: "..." } when the visitor came from a
+// "request this service" button; "service" is sent along and shown above the fields.
+export default function LeadForm({ kind, fields, onSuccess, initial = {} }) {
   const { locale, t: dict } = useI18n();
   const t = dict.form;
   const text = t[kind];
@@ -76,6 +79,14 @@ export default function LeadForm({ kind, fields, onSuccess }) {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="relative flex flex-col gap-6">
+      {/* the service the visitor chose on the Services page */}
+      {kind === "contact" && initial.service && (
+        <p className="rounded-[2px] border border-[#bb9a5a]/30 bg-[#bb9a5a]/10 px-4 py-3 text-[13px] leading-5 text-[#f6f3ee]">
+          <span className="text-[#bb9a5a]">{t.serviceChosen}</span> {initial.service}
+          <input type="hidden" name="service" value={initial.service} />
+        </p>
+      )}
+
       {/* spam trap, hidden from people and screen readers */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="pointer-events-none absolute start-0 top-0 size-px overflow-hidden opacity-0" />
 
@@ -90,7 +101,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
                 {text[f.name].label}
               </label>
               <span className={`text-[12px] font-light leading-4 transition-colors ${err ? "text-[#f87171]" : f.required ? "text-[#bb9a5a]" : "text-[#a0a0a0]"}`}>
-                {f.required ? t.required : t.recommended}
+                {f.required ? t.required : f.optional ? t.optional : t.recommended}
               </span>
             </div>
             <Tag
@@ -99,7 +110,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
               type={f.textarea || f.options ? undefined : f.type || "text"}
               rows={f.textarea ? 5 : undefined}
               placeholder={f.options ? undefined : text[f.name].placeholder}
-              defaultValue={f.options ? "" : undefined}
+              defaultValue={f.options ? initial[f.name] || "" : undefined}
               autoComplete={f.autoComplete}
               inputMode={f.type === "tel" ? "tel" : undefined}
               dir={f.ltr ? "ltr" : undefined}

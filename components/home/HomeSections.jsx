@@ -143,7 +143,7 @@ export function CallToAction({ locale = "ar" }) {
       </h2>
       <p className="mx-auto mt-6 max-w-[700px] text-[18px] leading-[1.7] text-[#cbd5e1]">{t.body}</p>
       <Link
-        href={localizePath(locale, "/contact")}
+        href={`${localizePath(locale, "/contact")}?type=partnership#contact-form`}
         className="mt-10 inline-block rounded-md bg-[#e8ca65] px-10 py-3 text-[16px] font-bold text-[#071a2e] transition-opacity hover:opacity-90"
       >
         {t.button}

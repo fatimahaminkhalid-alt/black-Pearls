@@ -66,7 +66,7 @@ export default function Hero() {
       </p>
 
       <div className="bp-ctas">
-        <Link href={href("/contact")} className="bp-pill bp-pill--light bp-cta-primary" data-enter="primary">
+        <Link href={`${href("/contact")}?type=partnership#contact-form`} className="bp-pill bp-pill--light bp-cta-primary" data-enter="primary">
           {t.primary}
         </Link>
         <Link href={href("/ecosystem")} className="bp-pill bp-pill--glass bp-cta-secondary" data-enter="secondary">
