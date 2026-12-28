@@ -10,6 +10,11 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # One address for the site: www.blackpearls.sa/… → https://blackpearls.sa/… (same page, one 301 hop).
+  # Matches NEXT_PUBLIC_SITE_URL in .env.production and the canonical links in every page.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
   # Always use HTTPS (remove these two lines if the site has no SSL certificate yet)
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

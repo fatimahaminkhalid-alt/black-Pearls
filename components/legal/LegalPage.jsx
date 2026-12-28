@@ -3,7 +3,7 @@ import { localizePath } from "@/lib/i18n/config";
 import { getLegal, LEGAL_PAGES } from "@/lib/legal/content";
 import LegalHero from "@/components/legal/LegalHero";
 import LegalText, { Field } from "@/components/legal/LegalText";
-import { languageAlternates } from "@/lib/i18n/server";
+import { languageAlternates, shareMetadata } from "@/lib/i18n/server";
 
 // Shared layout of the four legal pages: hero, switcher between the pages,
 // a sticky table of contents (desktop) and the numbered sections.
@@ -91,9 +91,11 @@ export function legalMetadata(slug, locale) {
   const page = getLegal(locale).pages[slug];
   const path = `/${slug}`;
   const brand = locale === "en" ? "Black Pearls" : "اللؤلؤ الأسود";
+  const title = `${page.title} | ${brand}`;
   return {
-    title: `${page.title} | ${brand}`,
+    title,
     description: page.description,
     alternates: languageAlternates(locale, path),
+    ...shareMetadata(locale, path, title, page.description),
   };
 }
