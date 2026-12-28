@@ -28,7 +28,7 @@ export default function Footer({ locale = "ar" }) {
         </div>
 
         <FooterCol title={t.ecosystemTitle} items={t.ecosystemLinks.map((l) => [l.label, href(l.href)])} />
-        <FooterCol title={t.capabilitiesTitle} items={t.capabilities.map((label) => [label, href("/services")])} />
+        <FooterCol title={t.capabilitiesTitle} items={t.capabilities.map((label, i) => [label, `${href("/services")}#service-${i + 1}`])} />
 
         <div>
           <p className="mb-4 text-[14px] font-bold text-white">{t.contactTitle}</p>

@@ -1,6 +1,8 @@
 import InterestButton from "@/components/contact/InterestButton";
 import { getDictionary } from "@/lib/i18n";
 import { assetPath } from "@/lib/assetPath";
+import Link from "next/link";
+import { localizePath } from "@/lib/i18n/config";
 
 // Services page sections (Figma "خدماتنا": "INTERACTIVE SERVICES EXPLORER" and the platform card).
 // Text comes from lib/i18n/{ar,en}.js (services.*).
@@ -19,11 +21,11 @@ export function ServicesExplorer({ locale = "ar" }) {
 
         {/* 3 + 2 cards, centred like the Figma pyramid. */}
         <ul className="mx-auto mt-12 grid max-w-[1030px] justify-center gap-6 sm:grid-cols-2 md:mt-[78px] md:flex md:flex-wrap md:gap-x-[140px] md:gap-y-[85px]">
-          {t.items.map((s) => (
+          {t.items.map((s, i) => (
             <li
               key={s.title}
-              tabIndex={0}
-              className="group flex min-h-[220px] flex-col items-center rounded-[15px] border border-[#1a1c1a]/20 bg-white px-4 pb-6 pt-[18px] text-center shadow-[6px_6px_22px_rgba(0,0,0,0.2)] outline-none transition-[translate,box-shadow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-[#b38600] md:size-[250px] [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[6px_14px_30px_rgba(179,134,0,0.22)] motion-reduce:transition-none"
+              id={`service-${i + 1}`}
+              className="group flex min-h-[220px] scroll-mt-28 flex-col items-center rounded-[15px] bg-white/10 px-4 pb-6 pt-[18px] text-center shadow-[6px_6px_20px_rgba(0,0,0,0.15)] transition-[opacity,translate,box-shadow] duration-500 ease-out target:ring-2 target:ring-[#b38600]/60 md:min-h-[290px] md:w-[250px] [@media(hover:hover)]:opacity-60 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:opacity-100 [@media(hover:hover)]:hover:shadow-[6px_14px_30px_rgba(179,134,0,0.18)] [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:target:opacity-100 motion-reduce:transition-none"
             >
               <h3
                 className={`font-[family-name:var(--font-alexandria)] font-medium tracking-[-0.02em] text-[#9e7412] ${
@@ -41,6 +43,16 @@ export function ServicesExplorer({ locale = "ar" }) {
               >
                 {s.desc}
               </p>
+              {/* opens the contact form with "service request" and this service already chosen */}
+              <Link
+                href={`${localizePath(locale, "/contact")}?type=service&service=${encodeURIComponent(s.title)}#contact-form`}
+                className="mt-auto inline-flex items-center gap-1.5 rounded-full border border-[#b38600]/40 px-4 py-2 text-[14px] font-medium text-[#8a6700] transition-colors hover:border-[#b38600] hover:bg-[#b38600] hover:text-white focus-visible:outline-2 focus-visible:outline-[#b38600]"
+              >
+                {t.request}
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 ltr:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+              </Link>
             </li>
           ))}
         </ul>
