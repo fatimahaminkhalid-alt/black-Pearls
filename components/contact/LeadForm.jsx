@@ -5,9 +5,10 @@ import { validateLead } from "@/lib/leadValidation";
 import { ArrowIcon, ShieldCheckIcon } from "@/components/contact/icons";
 import { useI18n } from "@/components/I18nProvider";
 import { localizePath } from "@/lib/i18n/config";
+import { withBase } from "@/lib/basePath";
 
 // Shared form used by the Contact page and the agencies interest dialog (Figma "Premium Form").
-// Validates in the browser with the same rules as the server, posts to /contact.php,
+// Validates in the browser with the same rules as the server, posts to /contact.php (public/contact.php),
 // and calls onSuccess() so the parent can show the thank-you toast.
 
 // Field structure only; labels and placeholders come from lib/i18n/{ar,en}.js (form.contact / form.agence).
@@ -20,6 +21,7 @@ export const contactFields = [
 ];
 
 export const agenceFields = [
+  { name: "role", required: true, options: true }, // client / agency / freelancer
   { name: "name", required: true, autoComplete: "name" },
   { name: "email", type: "email", required: true, ltr: true, autoComplete: "email" },
   { name: "phone", type: "tel", required: true, ltr: true, autoComplete: "tel" },
@@ -53,7 +55,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
 
     setStatus("sending");
     try {
-      const res = await fetch("/contact.php", {
+      const res = await fetch(withBase("/contact.php"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, kind, locale }),
@@ -80,9 +82,9 @@ export default function LeadForm({ kind, fields, onSuccess }) {
       {fields.map((f) => {
         const id = `${uid}-${f.name}`;
         const err = errors[f.name];
-        const Tag = f.textarea ? "textarea" : "input";
+        const Tag = f.options ? "select" : f.textarea ? "textarea" : "input";
         return (
-          <div key={f.name} className={`flex flex-col gap-2 ${f.textarea ? "pb-2.5" : ""}`}>
+          <div key={f.name} className={`relative flex flex-col gap-2 ${f.textarea ? "pb-2.5" : ""}`}>
             <div className="flex items-start justify-between">
               <label htmlFor={id} className="text-[12px] font-medium leading-5 text-[#f6f3ee]">
                 {text[f.name].label}
@@ -94,9 +96,10 @@ export default function LeadForm({ kind, fields, onSuccess }) {
             <Tag
               id={id}
               name={f.name}
-              type={f.textarea ? undefined : f.type || "text"}
+              type={f.textarea || f.options ? undefined : f.type || "text"}
               rows={f.textarea ? 5 : undefined}
-              placeholder={text[f.name].placeholder}
+              placeholder={f.options ? undefined : text[f.name].placeholder}
+              defaultValue={f.options ? "" : undefined}
               autoComplete={f.autoComplete}
               inputMode={f.type === "tel" ? "tel" : undefined}
               dir={f.ltr ? "ltr" : undefined}
@@ -106,8 +109,33 @@ export default function LeadForm({ kind, fields, onSuccess }) {
               aria-describedby={err ? `${id}-err` : undefined}
               className={`${inputBase} ${f.ltr && locale === "ar" ? "text-right" : ""} ${
                 f.textarea ? "min-h-[134px] resize-y py-[17px]" : "h-[58px] py-0"
-              } ${err ? inputError : inputOk}`}
-            />
+              } ${f.options ? "cursor-pointer appearance-none pe-12" : ""} ${err ? inputError : inputOk}`}
+            >
+              {f.options ? (
+                <>
+                  <option value="" disabled className="bg-[#0a192f]">
+                    {text[f.name].placeholder}
+                  </option>
+                  {text[f.name].options.map((o) => (
+                    <option key={o.value} value={o.value} className="bg-[#0a192f] text-[#f6f3ee]">
+                      {o.label}
+                    </option>
+                  ))}
+                </>
+              ) : null}
+            </Tag>
+            {f.options && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="pointer-events-none absolute end-[18px] top-[49px] size-4 text-[#bb9a5a]"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            )}
             {err && (
               <p id={`${id}-err`} className="text-[11.5px] leading-4 text-[#f87171]">
                 {err}
@@ -121,7 +149,7 @@ export default function LeadForm({ kind, fields, onSuccess }) {
         <p className="flex items-start gap-2 text-[12px] leading-5 text-[#a0a0a0] md:min-w-0 md:flex-1">
           <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-[#bb9a5a]" />
           <span>
-            {kind === "agence" && <>{t.privacy}.{" "}</>}
+            {t.privacy}.{" "}
             {/* new tab, so whatever was typed in the form is kept */}
             <a
               href={localizePath(locale, "/privacy")}

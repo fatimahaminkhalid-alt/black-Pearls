@@ -5,8 +5,8 @@ import { assetPath } from "@/lib/assetPath";
 // Services page sections (Figma "خدماتنا": "INTERACTIVE SERVICES EXPLORER" and the platform card).
 // Text comes from lib/i18n/{ar,en}.js (services.*).
 
-// Replace with the platform's real address when it's live.
-const AGENCE_URL = "#";
+// The platform's address. Empty = the "learn more" link stays hidden (until the page is approved).
+const AGENCE_URL = "";
 
 export function ServicesExplorer({ locale = "ar" }) {
   const t = getDictionary(locale).services.explorer;
@@ -70,8 +70,11 @@ function AgencePlatform({ locale }) {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 lg:mt-auto">
+          {AGENCE_URL && (
           <a
             href={AGENCE_URL}
+            target="_blank"
+            rel="noopener"
             className="group inline-flex items-center gap-2 text-[15px] leading-5 text-[#cea82e] transition-colors hover:text-[#e8ca65]"
           >
             {t.link}
@@ -90,8 +93,9 @@ function AgencePlatform({ locale }) {
               <line x1="16" y1="12" x2="8" y2="12" />
             </svg>
           </a>
+          )}
 
-          <InterestButton className="rounded-xl bg-[linear-gradient(132deg,#b38600_0%,#d4af37_100%)] px-10 py-4 text-[16px] font-bold leading-6 text-[#001529] shadow-[0_4px_14px_rgba(179,134,0,0.25)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(179,134,0,0.35)] motion-reduce:transition-none" />
+          <InterestButton className="ms-auto rounded-xl bg-[linear-gradient(132deg,#b38600_0%,#d4af37_100%)] px-10 py-4 text-[16px] font-bold leading-6 text-[#001529] shadow-[0_4px_14px_rgba(179,134,0,0.25)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(179,134,0,0.35)] motion-reduce:transition-none" />
         </div>
       </div>
 
