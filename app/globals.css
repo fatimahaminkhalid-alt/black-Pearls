@@ -1287,3 +1287,44 @@ html[lang="en"] .bp-partner {
     white-space: nowrap;
   }
 }
+
+/* ---------- Hero video pause / play button (components/Hero.jsx) ---------- */
+.bp-hero__toggle {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: calc(32 * var(--u));
+  bottom: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(calc(44 * var(--u)), 40px);
+  height: max(calc(44 * var(--u)), 40px);
+  border: 1px solid rgba(247, 245, 240, 0.28);
+  border-radius: 999px;
+  color: #f7f5f0;
+  background: rgba(7, 26, 46, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.bp-hero__toggle:hover {
+  background: rgba(7, 26, 46, 0.7);
+  border-color: rgba(232, 202, 101, 0.7);
+}
+.bp-hero__toggle:focus-visible {
+  outline: 2px solid #e8ca65;
+  outline-offset: 3px;
+}
+.bp-hero__toggle svg {
+  width: 45%;
+  height: 45%;
+}
+@media (max-width: 820px) {
+  .bp-hero__toggle {
+    inset-inline-end: 16px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+  }
+}
