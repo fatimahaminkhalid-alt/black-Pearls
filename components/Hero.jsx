@@ -69,7 +69,7 @@ export default function Hero() {
         <Link href={href("/contact")} className="bp-pill bp-pill--light bp-cta-primary" data-enter="primary">
           {t.primary}
         </Link>
-        <Link href={href("/contact")} className="bp-pill bp-pill--glass bp-cta-secondary" data-enter="secondary">
+        <Link href={href("/ecosystem")} className="bp-pill bp-pill--glass bp-cta-secondary" data-enter="secondary">
           <svg viewBox="0 0 16 18" aria-hidden="true" className="ltr:-scale-x-100">
             <path d="M13 2.6v12.8L2.4 9Z" fill="currentColor" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" />
           </svg>

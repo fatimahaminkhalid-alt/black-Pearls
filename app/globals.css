@@ -1252,3 +1252,38 @@ html[lang="en"] .bp-partner {
     rgba(10, 25, 47, 0.94) 100%
   );
 }
+
+/* ---------- Hero buttons sized to their labels (both languages) ----------
+   "ناقش شراكة معنا" / "استكشف مشاريعنا" are longer than the old labels, so the two buttons
+   size to their text and stay centred together, as the English ones already did. */
+@media (min-width: 821px) {
+  .bp-ctas {
+    display: flex;
+    position: absolute;
+    inset-inline: 0;
+    top: calc(617 * var(--u));
+    justify-content: center;
+    align-items: flex-start;
+    gap: calc(13 * var(--u));
+  }
+  .bp-cta-primary,
+  .bp-cta-secondary {
+    position: static;
+    width: auto;
+    padding-inline: calc(30 * var(--u));
+    white-space: nowrap;
+  }
+  .bp-cta-secondary {
+    margin-top: calc(2 * var(--u));
+  }
+}
+@media (max-width: 820px) {
+  /* on phones they stack: give both the same width so they line up */
+  .bp-cta-primary,
+  .bp-cta-secondary {
+    width: auto;
+    min-width: 236px;
+    padding-inline: 22px;
+    white-space: nowrap;
+  }
+}
