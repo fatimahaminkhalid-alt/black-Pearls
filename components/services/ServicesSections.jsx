@@ -72,7 +72,11 @@ function AgencePlatform({ locale }) {
       className="mx-auto mt-24 flex max-w-[1312px] flex-col-reverse items-center gap-10 overflow-hidden rounded-[32px] border border-[#b38600]/20 bg-[#071a2e] p-8 shadow-[5px_10px_15px_5px_rgba(17,24,39,0.3)] backdrop-blur-[6px] md:mt-[176px] md:p-12 lg:min-h-[460px] lg:flex-row lg:gap-16"
     >
       <div className="flex w-full flex-1 flex-col lg:min-h-[362px]">
-        <h2 className="mt-6 leading-10 text-white md:mt-[26px]">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#b38600]/40 bg-[#b38600]/10 px-3 py-1 text-[13px] leading-5 text-[#e8ca65]">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8ca65]" />
+          {t.status}
+        </p>
+        <h2 className="mt-4 leading-10 text-white">
           <span className="font-[family-name:var(--font-alexandria)] text-[28px] md:text-[32px]">{t.name} </span>
           <span className="text-[15px] text-[#94a3b8]">{t.tagline}</span>
         </h2>

@@ -3,9 +3,10 @@
 import { useEffect } from "react";
 import { useI18n } from "@/components/I18nProvider";
 
-// Figma "شكر": 230×78 navy pill. Slides up after a successful send and hides itself after 5s.
-export default function ThanksToast({ show, onHide }) {
-  const [line1, line2] = useI18n().t.form.thanks;
+// lines: optional [first, second] in place of the general thank-you (the Agence list has its own).
+export default function ThanksToast({ show, onHide, lines }) {
+  const general = useI18n().t.form.thanks;
+  const [line1, line2] = lines || general;
   useEffect(() => {
     if (!show) return;
     const t = setTimeout(() => onHide?.(), 5000);

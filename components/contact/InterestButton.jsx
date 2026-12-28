@@ -63,7 +63,7 @@ export default function InterestButton({ className = "" }) {
         />
       </dialog>
 
-      <ThanksToast show={thanks} onHide={() => setThanks(false)} />
+      <ThanksToast show={thanks} onHide={() => setThanks(false)} lines={t.thanks} />
     </>
   );
 }

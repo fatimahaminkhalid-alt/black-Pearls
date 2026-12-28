@@ -21,13 +21,11 @@ export const contactFields = [
   { name: "message", required: true, textarea: true },
 ];
 
+// Agence is not launched yet: the interest list only needs who they are and where to send the
+// launch notice. Anything more is asked after launch, on the platform itself.
 export const agenceFields = [
   { name: "role", required: true, options: true }, // client / agency / freelancer
-  { name: "name", required: true, autoComplete: "name" },
   { name: "email", type: "email", required: true, ltr: true, autoComplete: "email" },
-  { name: "phone", type: "tel", required: true, ltr: true, autoComplete: "tel" },
-  { name: "organization", autoComplete: "organization" },
-  { name: "service", required: true },
 ];
 
 const inputBase =
