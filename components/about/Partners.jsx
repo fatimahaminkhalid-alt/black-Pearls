@@ -11,7 +11,7 @@ export default function Partners({ locale = "ar" }) {
   return (
     <section aria-labelledby="partners-title" className="overflow-hidden bg-white pb-24 pt-4 md:pb-28 md:pt-0">
       <div className="mx-auto max-w-[720px] px-6 text-center">
-        <p className="inline-flex items-center gap-3 text-[12px] font-bold text-[#9e7412] md:text-[13px]">
+        <p className="inline-flex items-center gap-3 text-[12px] font-bold text-[#805b13] md:text-[13px]">
           <span aria-hidden="true" className="h-0.5 w-8 bg-[#bb9a5a]" />
           {t.kicker}
           <span aria-hidden="true" className="h-0.5 w-8 bg-[#bb9a5a]" />

@@ -14,7 +14,7 @@ export function About({ locale = "ar" }) {
   return (
     <section data-reveal className="mx-auto grid max-w-[1240px] gap-16 px-6 py-28 md:grid-cols-2">
       <div>
-        <h2 className="font-[family-name:var(--font-alexandria)] text-[50px] font-bold leading-none text-[#9e7412]">{t.title}</h2>
+        <h2 className="font-[family-name:var(--font-alexandria)] text-[50px] font-bold leading-none text-[#805b13]">{t.title}</h2>
         <p className="mt-6 max-w-[520px] font-[family-name:var(--font-alexandria)] text-[25px] font-semibold leading-[1.5] text-[#111827]">
           <span className="sr-only">{t.lead}</span>
           <span aria-hidden="true">
@@ -69,16 +69,16 @@ export function Domains({ locale = "ar" }) {
   return (
     <section data-reveal className="bg-[#f7f5f0] px-6 py-28">
       <div className="mx-auto max-w-[1240px]">
-        <p className="text-[12px] font-bold text-[#9e7412]">{t.kicker}</p>
+        <p className="text-[12px] font-bold text-[#805b13]">{t.kicker}</p>
         <h2 className="mt-3 font-[family-name:var(--font-alexandria)] text-[48px] font-extrabold leading-none">{t.title}</h2>
 
         <ul className="mt-14 divide-y divide-[#111827]/10 border-y border-[#111827]/10">
           {t.items.map((d) => (
             <li key={d.no} data-reveal className="grid items-center gap-6 py-10 md:grid-cols-[120px_1fr_1fr]">
-              <span className="font-[family-name:var(--font-alexandria)] text-[36px] font-medium text-[#c59b27]">{d.no}</span>
+              <span className="font-[family-name:var(--font-alexandria)] text-[36px] font-medium text-[#805b13]">{d.no}</span>
               <div>
                 <h3 className="font-[family-name:var(--font-alexandria)] text-[24px] font-bold">{d.title}</h3>
-                <p className="mt-1 text-[12px] font-medium text-[#9e7412]">{d.sub}</p>
+                <p className="mt-1 text-[12px] font-medium text-[#805b13]">{d.sub}</p>
               </div>
               <p className="text-[14px] leading-[1.8] text-[#555e68]">{d.desc}</p>
             </li>

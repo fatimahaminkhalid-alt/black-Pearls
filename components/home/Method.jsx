@@ -75,8 +75,8 @@ export default function Method() {
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-full border-2 font-mono text-[14px] font-bold transition-[background-color,color,transform,box-shadow] duration-500 ease-out motion-reduce:transition-none ${
                       on
-                        ? "scale-[1.06] border-[#cf9a27] bg-[#cf9a27] text-[#8a6410] shadow-[0_0_0_6px_rgba(207,154,39,0.15)]"
-                        : "scale-100 border-[#cf9a27] bg-white text-[#9e7412]"
+                        ? "scale-[1.06] border-[#cf9a27] bg-[#cf9a27] text-[#071a2e] shadow-[0_0_0_6px_rgba(207,154,39,0.15)]"
+                        : "scale-100 border-[#cf9a27] bg-white text-[#805b13]"
                     }`}
                   >
                     {s.no}

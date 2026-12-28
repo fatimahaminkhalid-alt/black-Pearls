@@ -36,12 +36,12 @@ export default function LegalPage({ slug, locale = "ar" }) {
           {/* table of contents */}
           <aside className="hidden md:block">
             <div className="sticky top-10">
-              <p className="text-[12px] font-bold tracking-[0.04em] text-[#9e7412]">{ui.toc}</p>
+              <p className="text-[12px] font-bold tracking-[0.04em] text-[#805b13]">{ui.toc}</p>
               <ol className="mt-5 space-y-1 border-s border-[#111827]/10">
                 {page.sections.map((s, i) => (
                   <li key={s.title}>
                     <a href={`#section-${i + 1}`} className="bp-legal-toc">
-                      <span className="font-[family-name:var(--font-alexandria)] text-[#c59b27]">{num(i)}</span>
+                      <span className="font-[family-name:var(--font-alexandria)] text-[#805b13]">{num(i)}</span>
                       {s.title}
                     </a>
                   </li>
@@ -57,7 +57,7 @@ export default function LegalPage({ slug, locale = "ar" }) {
                 id={`section-${i + 1}`}
                 className="scroll-mt-10 border-t border-[#111827]/10 py-10 first:border-t-0 first:pt-0 md:py-12"
               >
-                <p className="font-[family-name:var(--font-alexandria)] text-[14px] font-medium text-[#c59b27]">{num(i)}</p>
+                <p className="font-[family-name:var(--font-alexandria)] text-[14px] font-medium text-[#805b13]">{num(i)}</p>
                 <h2 className="mt-2 font-[family-name:var(--font-alexandria)] text-[24px] font-bold leading-[1.4] text-[#0b1f3a] md:text-[28px]">
                   {s.title}
                 </h2>

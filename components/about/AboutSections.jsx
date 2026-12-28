@@ -53,7 +53,7 @@ export function AboutIntro({ locale = "ar" }) {
             <div className="mt-8 flex gap-4 border-t border-[#bb9a5a]/25 pt-[9px]">
               {stats.map((s) => (
                 <div key={s.label} className="flex min-w-0 flex-1 flex-col gap-1 pb-1 lg:w-[209px] lg:flex-none">
-                  <p className={`font-serif text-[30px] font-bold leading-9 ${s.gold ? "text-[#bb9a5a]" : "text-[#0a192f]"}`}>{s.value}</p>
+                  <p className={`font-serif text-[30px] font-bold leading-9 ${s.gold ? "text-[#805b13]" : "text-[#0a192f]"}`}>{s.value}</p>
                   <p className="text-[12px] font-medium leading-4 text-[#0a192f]/70">{s.label}</p>
                 </div>
               ))}
@@ -83,7 +83,7 @@ export function AboutIntro({ locale = "ar" }) {
                 >
                   <span
                     className={`flex size-10 items-center justify-center rounded ${
-                      tone === "gold" ? "bg-[#bb9a5a]/15 text-[#bb9a5a]" : "bg-[#0a192f]/10 text-[#0a192f]"
+                      tone === "gold" ? "bg-[#bb9a5a]/15 text-[#805b13]" : "bg-[#0a192f]/10 text-[#0a192f]"
                     }`}
                   >
                     <Icon className="size-5" />
@@ -136,10 +136,10 @@ export function VisionMission({ locale = "ar" }) {
               <div className="relative flex flex-col gap-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-sm border border-[#bb9a5a]/40 bg-[#bb9a5a]/15 text-[#bb9a5a]">
+                    <span className="flex size-10 items-center justify-center rounded-sm border border-[#bb9a5a]/40 bg-[#bb9a5a]/15 text-[#805b13]">
                       <Icon className="size-5" />
                     </span>
-                    <span dir="ltr" className="font-[family-name:var(--font-inter)] text-[12px] font-bold leading-4 tracking-[0.6px] text-[#bb9a5a]">
+                    <span dir="ltr" className="font-[family-name:var(--font-inter)] text-[12px] font-bold leading-4 tracking-[0.6px] text-[#805b13]">
                       • {no}
                     </span>
                   </div>
