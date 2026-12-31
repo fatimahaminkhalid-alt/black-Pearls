@@ -1,6 +1,5 @@
-import Link from "next/link";
+import InterestButton from "@/components/contact/InterestButton";
 import { getDictionary } from "@/lib/i18n";
-import { localizePath } from "@/lib/i18n/config";
 import { assetPath } from "@/lib/assetPath";
 import { VENTURES } from "@/lib/ventures";
 
@@ -30,8 +29,6 @@ export default function Ventures({ locale }) {
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {VENTURES.map((v) => {
             const item = t.items[v.id];
-            const external = /^https?:\/\//.test(v.href || "");
-            const href = v.href && !external ? localizePath(locale, v.href) : v.href;
             return (
               <li
                 key={v.id}
@@ -53,19 +50,28 @@ export default function Ventures({ locale }) {
                 <h3 className="mt-6 text-[22px] font-bold leading-[30px] text-[#f7f5f0]">{item.name}</h3>
                 <p className="mt-1 text-[14px] leading-[22px] text-[#e8ca65]/90">{item.tagline}</p>
                 <p className="mt-4 flex-1 text-[15px] leading-[25px] text-[#a6b0c3]">{item.desc}</p>
-                {href && (
-                  <Link
-                    href={href}
-                    {...(external && { target: "_blank", rel: "noopener" })}
-                    className="group mt-6 inline-flex w-fit items-center gap-2 text-[15px] font-bold leading-6 text-[#e8ca65] transition-colors hover:text-[#ffdf98]"
-                  >
-                    {t.more}
-                    <span className="sr-only"> {item.name}</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px] transition-transform duration-300 ltr:-scale-x-100 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="19" y1="12" x2="5" y2="12" />
-                      <polyline points="12 19 5 12 12 5" />
-                    </svg>
-                  </Link>
+                {(v.url || v.interest) && (
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    {v.interest && (
+                      <InterestButton className="rounded-xl bg-[linear-gradient(132deg,#b38600_0%,#d4af37_100%)] px-6 py-3 text-[15px] font-bold leading-6 text-[#001529] shadow-[0_4px_14px_rgba(179,134,0,0.25)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(179,134,0,0.35)] motion-reduce:transition-none" />
+                    )}
+                    {v.url && (
+                      // the project's own site, in a new tab
+                      <a
+                        href={v.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="group inline-flex items-center gap-2 text-[15px] font-bold leading-6 text-[#e8ca65] transition-colors hover:text-[#ffdf98]"
+                      >
+                        {t.more}
+                        <span className="sr-only"> {item.name}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[18px] transition-transform duration-300 ltr:-scale-x-100 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="19" y1="12" x2="5" y2="12" />
+                          <polyline points="12 19 5 12 12 5" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
                 )}
               </li>
             );
