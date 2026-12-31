@@ -1,6 +1,7 @@
 <?php
 /**
- * Black Pearls: receives both website forms and emails them to the team.
+ * Black Pearls: receives both website forms, emails them to the team and (optionally)
+ * adds each one as a row in a Google Sheet.
  *   - "contact": the Contact page form
  *   - "agence":  the agencies interest form on the Services page
  *
@@ -17,6 +18,11 @@ const LEAD_TO = 'info@blackpearls.sa';
 // Sender address. Use an address on the site's own domain, or the hosting's mail server
 // may reject or junk the message. Leave '' to use no-reply@<this domain>.
 const LEAD_FROM = '';
+
+// Google Sheets: paste the Web app URL from the Apps Script (docs/google-sheet-leads.gs)
+// and the same secret you set there. Leave both '' to send by email only.
+const SHEET_URL = '';
+const SHEET_SECRET = '';
 // ────────────────────────────────────────────────────────────────
 
 header('Content-Type: application/json; charset=utf-8');
@@ -69,8 +75,8 @@ if (!empty($data['website'])) {
 }
 
 $KINDS = [
-    'contact' => ['name', 'email', 'phone', 'message'], // required fields
-    'agence'  => ['name', 'email', 'phone', 'service'],
+    'contact' => ['type', 'name', 'email', 'message'], // required fields (mobile is optional)
+    'agence'  => ['role', 'email'], // launch-notice list: who they are + where to write
 ];
 $LIMITS = ['name' => 120, 'email' => 160, 'phone' => 20, 'organization' => 160, 'service' => 160, 'message' => 4000];
 
@@ -83,7 +89,14 @@ $field = function (string $name) use ($data): string {
     $v = $data[$name] ?? '';
     return is_scalar($v) ? trim((string)$v) : '';
 };
-$normalizePhone = fn(string $v): string => preg_replace('/[\s\-()]/u', '', $v);
+// Arabic-Indic (٠-٩) and Persian (۰-۹) digits become 0-9 before checking the number.
+$normalizePhone = function (string $v): string {
+    $v = strtr($v, [
+        '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+        '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+    ]);
+    return preg_replace('/[\s\-()]/u', '', $v);
+};
 
 $errors = [];
 foreach ($KINDS[$kind] as $name) {
@@ -91,6 +104,14 @@ foreach ($KINDS[$kind] as $name) {
 }
 foreach ($LIMITS as $name => $max) {
     if (mb_strlen($field($name), 'UTF-8') > $max) $errors[$name] = $m['tooLong'];
+}
+$ROLES = ['client' => 'عميل يبحث عن خدمة إعلامية', 'agency' => 'وكالة', 'freelancer' => 'مستقل'];
+$TYPES = ['partnership' => 'شراكة', 'service' => 'طلب خدمة', 'inquiry' => 'استفسار عام'];
+if ($kind === 'contact' && !isset($errors['type']) && !isset($TYPES[$field('type')])) {
+    $errors['type'] = $m['required'];
+}
+if ($kind === 'agence' && !isset($errors['role']) && !isset($ROLES[$field('role')])) {
+    $errors['role'] = $m['required'];
 }
 $email = $field('email');
 if (!isset($errors['email']) && $email !== '' && !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u', $email)) {
@@ -106,6 +127,8 @@ if ($errors) {
 
 // ─── Build and send the email ───
 $labels = [
+    'type'         => 'نوع الطلب',
+    'role'         => 'الصفة',
     'name'         => 'الاسم',
     'email'        => 'البريد الإلكتروني',
     'phone'        => 'رقم الجوال',
@@ -113,22 +136,33 @@ $labels = [
     'service'      => 'الخدمة المطلوبة',
     'message'      => 'الرسالة',
 ];
-$title = $kind === 'agence' ? 'طلب تسجيل اهتمام (الوكلاء)' : 'رسالة جديدة من نموذج التواصل';
+$title = $kind === 'agence'
+    ? 'تسجيل اهتمام بمنصة أيجنس (' . ($ROLES[$field('role')] ?? '') . ')'
+    : 'رسالة جديدة من نموذج التواصل (' . ($TYPES[$field('type')] ?? '') . ')';
 
 $lines = [$title, str_repeat('-', 30)];
 foreach ($labels as $name => $label) {
-    $value = $name === 'phone' ? $phone : $field($name);
+    if ($name === 'phone') {
+        $value = $phone;
+    } elseif ($name === 'role') {
+        $value = $ROLES[$field('role')] ?? '';
+    } elseif ($name === 'type') {
+        $value = $kind === 'contact' ? ($TYPES[$field('type')] ?? '') : '';
+    } else {
+        $value = $field($name);
+    }
     if ($value !== '') $lines[] = $label . ': ' . $value;
 }
 $lines[] = str_repeat('-', 30);
 $lines[] = 'لغة الصفحة: ' . ($locale === 'en' ? 'English' : 'العربية');
+$lines[] = 'المصدر: موقع اللؤلؤ الأسود';
 $lines[] = 'التاريخ: ' . gmdate('Y-m-d H:i') . ' UTC';
 $body = implode("\r\n", $lines);
 
 $host = explode(':', $_SERVER['HTTP_HOST'] ?? 'localhost')[0];          // drop any port
 $host = preg_replace('/^www\./i', '', preg_replace('/[^a-z0-9.\-]/i', '', $host));
 $from = LEAD_FROM !== '' ? LEAD_FROM : 'no-reply@' . $host;
-$name = str_replace(["\r", "\n"], ' ', $field('name'));
+$name = str_replace(["\r", "\n"], ' ', $field('name') !== '' ? $field('name') : $email);
 $replyTo = filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : $from;
 
 $subject = '=?UTF-8?B?' . base64_encode($title . ' - ' . $name) . '?=';
@@ -141,9 +175,42 @@ $headers = implode("\r\n", [
 ]);
 
 $sent = @mail(LEAD_TO, $subject, $body, $headers, '-f' . $from);
+if (!$sent) error_log('[lead] mail() failed for a ' . $kind . ' request');
 
-if (!$sent) {
-    error_log('[lead] mail() failed for a ' . $kind . ' request');
+// ─── Copy the request into the Google Sheet ───
+$saved = false;
+if (SHEET_URL !== '') {
+    $row = [
+        'secret'       => SHEET_SECRET,
+        'kind'         => $kind,
+        'type'         => $kind === 'contact' ? ($TYPES[$field('type')] ?? '') : '',
+        'role'         => $kind === 'agence' ? ($ROLES[$field('role')] ?? '') : '',
+        'name'         => $field('name'),
+        'email'        => $email,
+        'phone'        => $phone,
+        'organization' => $field('organization'),
+        'service'      => $field('service'),
+        'message'      => $field('message'),
+        'locale'       => $locale,
+        'source'       => 'blackpearls', // the Agence list may also get sign-ups from Agence's own site
+    ];
+    $ch = curl_init(SHEET_URL);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode($row, JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true, // Apps Script answers through a redirect
+        CURLOPT_TIMEOUT        => 10,
+    ]);
+    $reply = curl_exec($ch);
+    curl_close($ch);
+    $saved = is_string($reply) && strpos($reply, '"ok":true') !== false;
+    if (!$saved) error_log('[lead] Google Sheet did not accept a ' . $kind . ' request');
+}
+
+// The visitor sees success if the request reached the team by at least one route.
+if (!$sent && !$saved) {
     respond(500, ['ok' => false]);
 }
 
