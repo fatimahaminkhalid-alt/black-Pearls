@@ -86,7 +86,6 @@ export default function ContactArea() {
                 <span className="text-[#a0a0a0]">
                   {dict.footer.crLabel} <span dir="ltr">{cr}</span>
                 </span>
-                <span className="font-medium text-[#bb9a5a]">{t.licensed}</span>
               </p>
             )}
           </div>
