@@ -161,7 +161,7 @@ export default function LeadForm({ kind, fields, onSuccess, initial = {} }) {
             {t.privacy}.{" "}
             {/* new tab, so whatever was typed in the form is kept */}
             <a
-              href={localizePath(locale, "/privacy")}
+              href={withBase(`${localizePath(locale, "/privacy")}/`)}
               target="_blank"
               rel="noopener"
               className="text-[#bb9a5a] underline decoration-[#bb9a5a]/40 underline-offset-4 transition-colors hover:text-[#e8ca65]"
