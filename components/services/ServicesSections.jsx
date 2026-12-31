@@ -68,8 +68,9 @@ function AgencePlatform({ locale }) {
 
   return (
     <article
+      id="agence"
       data-reveal
-      className="mx-auto mt-24 flex max-w-[1312px] flex-col-reverse items-center gap-10 overflow-hidden rounded-[32px] border border-[#b38600]/20 bg-[#071a2e] p-8 shadow-[5px_10px_15px_5px_rgba(17,24,39,0.3)] backdrop-blur-[6px] md:mt-[176px] md:p-12 lg:min-h-[460px] lg:flex-row lg:gap-16"
+      className="scroll-mt-24 mx-auto mt-24 flex max-w-[1312px] flex-col-reverse items-center gap-10 overflow-hidden rounded-[32px] border border-[#b38600]/20 bg-[#071a2e] p-8 shadow-[5px_10px_15px_5px_rgba(17,24,39,0.3)] backdrop-blur-[6px] md:mt-[176px] md:p-12 lg:min-h-[460px] lg:flex-row lg:gap-16"
     >
       <div className="flex w-full flex-1 flex-col lg:min-h-[362px]">
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#b38600]/40 bg-[#b38600]/10 px-3 py-1 text-[13px] leading-5 text-[#e8ca65]">

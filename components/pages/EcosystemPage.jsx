@@ -1,4 +1,5 @@
 import EcosystemHero from "@/components/ecosystem/EcosystemHero";
+import Ventures from "@/components/ecosystem/Ventures";
 import NetworkMap from "@/components/ecosystem/NetworkMap";
 import Pipeline from "@/components/ecosystem/Pipeline";
 import Convergence from "@/components/ecosystem/Convergence";
@@ -8,6 +9,7 @@ export default function EcosystemPage({ locale }) {
   return (
     <>
       <EcosystemHero />
+      <Ventures locale={locale} />
       <NetworkMap />
       <Pipeline />
       <Convergence />
